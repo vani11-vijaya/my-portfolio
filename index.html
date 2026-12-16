@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijaya Vani | Portfolio</title>
+
+<style>
+:root {
+    --white: #FFFFFF;
+    --lavender: #E8D7FA;
+    --light-lavender: #F8F3FC;
+    --baby-pink: #FADCEB;
+    --dusty-pink: #C982A8;
+    --text: #55485D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    color: var(--text);
+}
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(100,70,100,0.08);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--dusty-pink);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--dusty-pink);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: var(--dusty-pink);
+    background: none;
+    border: none;
+}
+
+.home {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 55px;
+    text-align: left;
+    padding: 65px 8%;
+    background: var(--white);
+}
+
+.home-content {
+    max-width: 650px;
+    flex: 1;
+}
+
+.home-image {
+    width: 340px;
+    height: 390px;
+    flex: 0 0 340px;
+    overflow: hidden;
+    border: 6px solid var(--white);
+    border-radius: 20px;
+    background: var(--light-lavender);
+    box-shadow: 0 12px 30px rgba(85,72,93,0.16);
+}
+
+.home-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.home-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 11px 28px;
+    color: var(--text);
+    background: var(--white);
+    border: 2px solid var(--text);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    color: var(--white);
+    background: var(--text);
+}
+
+.home-content h3 {
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.home-content h1 {
+    font-size: 55px;
+    margin: 15px 0;
+    color: var(--dusty-pink);
+}
+
+.home-content h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: var(--dusty-pink);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(150,90,125,0.2);
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 45px;
+    color: var(--dusty-pink);
+}
+
+.about {
+    background: var(--white);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    background: var(--light-lavender);
+    padding: 40px;
+    border-radius: 20px;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.education {
+    background: var(--white);
+}
+
+.education-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.education-box {
+    background: var(--light-lavender);
+    border: 1px solid var(--lavender);
+    border-left: 5px solid var(--dusty-pink);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.education-box:nth-child(even) {
+    background: var(--baby-pink);
+}
+
+.education-box:hover {
+    transform: translateX(5px);
+}
+
+.education-box h3 {
+    color: var(--dusty-pink);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.education-box p {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.skills {
+    background: var(--light-lavender);
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.skill-box {
+    background: var(--white);
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 2px solid var(--baby-pink);
+    transition: 0.3s;
+}
+
+.skill-box:hover {
+    background: var(--baby-pink);
+    transform: translateY(-7px);
+}
+
+.projects {
+    background: var(--white);
+}
+
+.project-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 45px 25px;
+    text-align: center;
+    background: var(--baby-pink);
+    border-radius: 20px;
+}
+
+.project-box h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.project-box p {
+    line-height: 1.8;
+}
+
+.contact {
+    background: var(--light-lavender);
+}
+
+.contact-container {
+    max-width: 700px;
+    margin: auto;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 20px;
+}
+
+.contact-item {
+    margin: 20px 0;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.contact-item strong {
+    color: var(--dusty-pink);
+}
+
+.contact-item a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: var(--dusty-pink);
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: var(--baby-pink);
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: center;
+        padding: 25px;
+        gap: 22px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .home {
+        min-height: auto;
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        gap: 30px;
+        padding: 45px 6%;
+    }
+
+    .home-content {
+        text-align: center;
+    }
+
+    .home-image {
+        width: min(300px, 85vw);
+        height: 340px;
+        flex: 0 0 auto;
+    }
+
+    .home-buttons {
+        justify-content: center;
+    }
+
+    .home-content h1 {
+        font-size: 39px;
+    }
+
+    .home-content h2 {
+        font-size: 22px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .about-content,
+    .contact-container {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Vani.</div>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="home" id="home">
+
+    <div class="home-content">
+        <h3>Hello, Welcome to My Portfolio!</h3>
+        <h1>I'm Vijaya Vani</h1>
+        <h2>Web Development Learner</h2>
+
+        <p>
+            I am passionate about technology and web development.
+            I enjoy learning new skills and exploring creative ideas.
+            I am continuously improving my knowledge and technical abilities.
+        </p>
+
+        <div class="home-buttons">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn-outline">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="home-image">
+        <img src="profile.jpg" alt="Vijaya Vani profile photo">
+    </div>
+
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-content">
+        <p>
+            Hello! I am Vijaya Vani. I am interested in web development
+            and programming. I have knowledge of HTML, CSS, JavaScript,
+            Python, Django, SQL and Git.
+        </p>
+
+        <p>
+            I enjoy learning new technologies, improving my coding skills
+            and developing my technical knowledge. My goal is to become
+            a skilled developer and create useful web applications.
+        </p>
+    </div>
+</section>
+
+<section class="education" id="education">
+    <h2 class="section-title">My Education</h2>
+
+    <div class="education-container">
+        <div class="education-box">
+            <h3>B.Sc Computer Science</h3>
+            <p>Maris Stella College</p>
+            <p>Currently pursuing – 3rd Year</p>
+        </div>
+
+        <div class="education-box">
+            <h3>Intermediate – MPC</h3>
+            <p>Narayana Junior College, Eluru Road</p>
+            <p>2022 – 2024</p>
+        </div>
+
+        <div class="education-box">
+            <h3>SSC – 10th Class</h3>
+            <p>Vivekananda E.M School, SCR Center</p>
+            <p>2021 – 2022</p>
+        </div>
+    </div>
+</section>
+
+<section class="skills" id="skills">
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="skills-container">
+        <div class="skill-box">HTML</div>
+        <div class="skill-box">CSS</div>
+        <div class="skill-box">JavaScript</div>
+        <div class="skill-box">Python</div>
+        <div class="skill-box">Django</div>
+        <div class="skill-box">SQL</div>
+        <div class="skill-box">Git</div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <h2 class="section-title">My Projects</h2>
+
+    <div class="project-box">
+        <h3>Projects Coming Soon!</h3>
+        <p>
+            I am currently learning and improving my development skills.
+            I look forward to building creative and useful projects
+            in the future.
+        </p>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-container">
+        <div class="contact-item">
+            <strong>Email:</strong>
+            <a href="mailto:vijayavani702@gmail.com">
+                vijayavani702@gmail.com
+            </a>
+        </div>
+
+        <div class="contact-item">
+            <strong>Phone:</strong>
+            <a href="tel:9848736322">9848736322</a>
+        </div>
+
+        <div class="contact-item">
+            <strong>GitHub:</strong>
+            <a href="https://github.com/vani11-vijaya"
+            target="_blank" rel="noopener noreferrer">
+                github.com/vani11-vijaya
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Vijaya Vani | All Rights Reserved</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", function() {
+    navbar.classList.toggle("active");
+
+    const isOpen = navbar.classList.contains("active");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll("nav a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navbar.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+</script>
+
+</body>
+</html>
